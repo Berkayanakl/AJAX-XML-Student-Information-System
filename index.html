@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğrenci Bilgi Sistemi - AJAX</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { color: rgb(5, 54, 169); }
+        #detayAlani { 
+            color: rgb(42, 132, 165); 
+            margin-bottom: 20px; 
+            font-size: 1.2em;
+            min-height: 100px;
+        }
+        table { border-collapse: collapse; width: 300px; }
+        th, td { border: 2px solid black; padding: 8px; text-align: left; cursor: pointer; }
+        th { font-weight: bold; }
+        tr:hover { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h2>Öğrenci Bilgileri</h2>
+
+    <div id="detayAlani"></div>
+
+    <table id="ogrenciTablosu">
+        <thead>
+            <tr>
+                <th>Numara</th>
+                <th>AdSoyad</th>
+            </tr>
+        </thead>
+        <tbody id="tabloGövdesi">
+            </tbody>
+    </table>
+
+    <script>
+        
+        window.onload = function() {
+            verileriYukle();
+        };
+        function verileriYukle() {
+            var xhttp = new XMLHttpRequest();
+
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    tabloyuOlustur(this);
+                }
+            };
+            xhttp.open("GET", "veriler.xml", true);
+            xhttp.send();
+        }
+
+        function tabloyuOlustur(xml) {
+            var xmlDoc = xml.responseXML;
+            var tabloHtml = "";
+            var ogrenciler = xmlDoc.getElementsByTagName("ogrenci");
+
+            for (var i = 0; i < ogrenciler.length; i++) {
+                var numara = ogrenciler[i].getElementsByTagName("numara")[0].childNodes[0].nodeValue;
+                var adSoyad = ogrenciler[i].getElementsByTagName("adsoyad")[0].childNodes[0].nodeValue;
+                
+                
+                tabloHtml += `<tr onclick="detayGetir('${numara}')">
+                                <td>${numara}</td>
+                                <td>${adSoyad}</td>
+                              </tr>`;
+            }
+            document.getElementById("tabloGövdesi").innerHTML = tabloHtml;
+        }
+
+        function detayGetir(tiklananNumara) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var xmlDoc = this.responseXML;
+                    var ogrenciler = xmlDoc.getElementsByTagName("ogrenci");
+                    var detayDiv = document.getElementById("detayAlani");
+
+                    for (var i = 0; i < ogrenciler.length; i++) {
+                        var num = ogrenciler[i].getElementsByTagName("numara")[0].childNodes[0].nodeValue;
+                        
+                        if (num === tiklananNumara) {
+                            var ad = ogrenciler[i].getElementsByTagName("adsoyad")[0].childNodes[0].nodeValue;
+                            var bolum = ogrenciler[i].getElementsByTagName("bolum")[0].childNodes[0].nodeValue;
+                            var sinif = ogrenciler[i].getElementsByTagName("sinif")[0].childNodes[0].nodeValue;
+
+                            detayDiv.innerHTML = `
+                                Numara: ${num}<br>
+                                AdSoyad: ${ad}<br>
+                                Bolum: ${bolum}<br>
+                                Sinifi: ${sinif}
+                            `;
+                            break;
+                        }
+                    }
+                }
+            };
+            xhttp.open("GET", "veriler.xml", true);
+            xhttp.send();
+        }
+    </script>
+
+</body>
+</html>

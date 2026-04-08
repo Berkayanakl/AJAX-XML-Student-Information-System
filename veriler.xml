@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <ogrenci>
+        <numara>244564562</numara>
+        <adsoyad>Berkay ANAKLI</adsoyad>
+        <bolum>Bilgisayar Mühendisliği</bolum>
+        <sinif>4</sinif>
+    </ogrenci>
+    <ogrenci>
+        <numara>3453453453</numara>
+        <adsoyad>Gayenur AKYÜZ</adsoyad>
+        <bolum>Endüstri Mühendisliği</bolum>
+        <sinif>4</sinif>
+    </ogrenci>
+    <ogrenci>
+        <numara>24564564</numara>
+        <adsoyad>Zeynep ERTEKİN</adsoyad>
+        <bolum>Endüstri Mühendisliği</bolum>
+        <sinif>3</sinif>
+    </ogrenci>
+    <ogrenci>
+        <numara>22060384</numara>
+        <adsoyad>Ahmet Mehmet</adsoyad>
+        <bolum>Makine Mühendisliği</bolum>
+        <sinif>2</sinif>
+    </ogrenci>
+    <ogrenci>
+<numara>24050312</numara>
+        <adsoyad>Ayşe Fatma</adsoyad>
+        <bolum>Gida Mühendisliği</bolum>
+        <sinif>1</sinif>
+    </ogrenci>
+</catalog>
